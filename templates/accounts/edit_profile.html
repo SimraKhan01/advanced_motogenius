@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Edit Profile - Motogenius</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				text-align: center;
+				margin-top: 50px;
+			}
+			.form-container {
+				max-width: 400px;
+				margin: auto;
+				padding: 20px;
+				border: 1px solid #ccc;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="form-container">
+			<h2>Edit Your Profile</h2>
+			<form method="post">
+				{% csrf_token %}
+				<p>
+					<label>Name:</label
+					><input
+						type="text"
+						name="name"
+						value="{{ user_profile.name }}"
+						required />
+				</p>
+				<p>
+					<label>Age:</label
+					><input
+						type="number"
+						name="age"
+						value="{{ user_profile.age }}"
+						required />
+				</p>
+				<p>
+					<label>Vehicle 1:</label
+					><input
+						type="text"
+						name="vehicle1"
+						value="{{ user_profile.vehicles.0|default:'' }}"
+						required />
+				</p>
+				<p>
+					<label>Vehicle 2:</label
+					><input
+						type="text"
+						name="vehicle2"
+						value="{{ user_profile.vehicles.1|default:'' }}" />
+				</p>
+				<p>
+					<label>About:</label
+					><textarea name="about">{{ user_profile.about }}</textarea>
+				</p>
+				<button type="submit">Save Changes</button>
+			</form>
+			<p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+		</div>
+	</body>
+</html>
