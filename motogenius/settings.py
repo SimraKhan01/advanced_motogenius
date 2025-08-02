@@ -3,8 +3,10 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'k9z!p&x#v5y$3q8w*r2t^u9m@e4l6h%j$b7n&a1s0f2g3d4k5'  # Replace with a new key
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'k9z!p&x#v5y$3q8w*r2t^u9m@e4l6h%j$b7n&a1s0f2g3d4k5')
+
 DEBUG = True
+
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 INSTALLED_APPS = [
@@ -14,6 +16,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.postgres',
     'accounts',
 ]
 
@@ -51,8 +54,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'motogenius_db',
-        'USER': 'postgres',  # Default PostgreSQL user
-        'PASSWORD': 'Simra@2025K#n!',  # Your PostgreSQL password
+        'USER': 'postgres',
+        'PASSWORD': 'Simra@2025K#n!',
         'HOST': 'localhost',
         'PORT': '5432',
     }
@@ -70,7 +73,10 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_REDIRECT_URL = '/accounts/dashboard/'

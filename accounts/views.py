@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from .models import UserProfile
+from .models import UserProfile, Feedback
 from django.contrib import messages
 
 def login_view(request):
@@ -23,7 +23,6 @@ def logout_view(request):
 @login_required
 def dashboard(request):
     user_profile = UserProfile.objects.get(user=request.user)
-    print(f"Debug: Name: {user_profile.name}, Vehicles: {user_profile.vehicles}, About: {user_profile.about}")
     return render(request, 'accounts/dashboard.html', {'user_profile': user_profile})
 
 @login_required
@@ -32,11 +31,23 @@ def edit_profile(request):
     if request.method == 'POST':
         user_profile.name = request.POST['name']
         user_profile.age = request.POST['age']
-        user_profile.vehicles = [request.POST['vehicle1']]  # First vehicle
-        if request.POST.get('vehicle2'):  # Optional second vehicle
-            user_profile.vehicles.append(request.POST['vehicle2'])
+        vehicles = [request.POST['vehicle1']]
+        if request.POST.get('vehicle2'):
+            vehicles.append(request.POST['vehicle2'])
+        user_profile.vehicles = vehicles
         user_profile.about = request.POST['about']
         user_profile.save()
         messages.success(request, 'Profile updated successfully.')
         return redirect('dashboard')
     return render(request, 'accounts/edit_profile.html', {'user_profile': user_profile})
+
+def submit_feedback(request):
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        message = request.POST.get('message')
+        if email and message:
+            Feedback.objects.create(email=email, message=message)
+            messages.success(request, 'Feedback submitted successfully.')
+        else:
+            messages.error(request, 'Both fields are required.')
+    return redirect('dashboard')

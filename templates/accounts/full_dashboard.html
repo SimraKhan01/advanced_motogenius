@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Dashboard - Motogenius</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				text-align: center;
+				margin-top: 50px;
+			}
+			.profile-container {
+				max-width: 600px;
+				margin: auto;
+				padding: 20px;
+				border: 1px solid #ccc;
+			}
+			.success {
+				color: green;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="profile-container">
+			<h2>Welcome, {{ user_profile.name }}!</h2>
+			{% if messages %} {% for message in messages %}
+			<p class="success">{{ message }}</p>
+			{% endfor %} {% endif %}
+			<p><strong>Age:</strong> {{ user_profile.age }}</p>
+			<p>
+				<strong>Vehicle 1:</strong> {{
+				user_profile.vehicles.0|default:"Not specified" }}
+			</p>
+			<p>
+				<strong>Vehicle 2:</strong> {{
+				user_profile.vehicles.1|default:"Not specified" }}
+			</p>
+			<p>
+				<strong>About:</strong> {{ user_profile.about|default:"Not
+				specified" }}
+			</p>
+			<p>
+				<a href="{% url 'edit_profile' %}"
+					><button>Edit Profile</button></a
+				>
+			</p>
+			<p>
+				<a href="{% url 'logout' %}"><button>Logout</button></a>
+			</p>
+		</div>
+	</body>
+</html>

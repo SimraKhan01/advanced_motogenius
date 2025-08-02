@@ -1,45 +1,30 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<title>Login - Motogenius</title>
-		<style>
-			body {
-				font-family: Arial, sans-serif;
-				text-align: center;
-				margin-top: 50px;
-			}
-			.form-container {
-				max-width: 400px;
-				margin: auto;
-				padding: 20px;
-				border: 1px solid #ccc;
-			}
-		</style>
-	</head>
-	<body>
-		<div class="form-container">
-			<h2>Login</h2>
-			{% if messages %} {% for message in messages %}
-			<p style="color: red">{{ message }}</p>
-			{% endfor %} {% endif %}
-			<form method="post">
-				{% csrf_token %}
-				<p>
-					<label>Username:</label
-					><input type="text" name="username" required />
-				</p>
-				<p>
-					<label>Password:</label
-					><input type="password" name="password" required />
-				</p>
-				<button type="submit">Login</button>
-			</form>
-			<p>
-				<a href="{% url 'dashboard' %}"
-					>Go to Dashboard (if logged in)</a
-				>
-			</p>
-		</div>
-	</body>
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Motogenius</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="info-box">
+        <h2>Login</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: red">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <p>
+                <label>Username:</label><input type="text" name="username" required>
+            </p>
+            <p>
+                <label>Password:</label><input type="password" name="password" required>
+            </p>
+            <button type="submit">Login</button>
+        </form>
+        <p><a href="{% url 'dashboard' %}">Go to Dashboard (if logged in)</a></p>
+    </div>
+</body>
 </html>

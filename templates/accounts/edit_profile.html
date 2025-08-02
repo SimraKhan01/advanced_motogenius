@@ -1,24 +1,13 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<title>Edit Profile - Motogenius</title>
-		<style>
-			body {
-				font-family: Arial, sans-serif;
-				text-align: center;
-				margin-top: 50px;
-			}
-			.form-container {
-				max-width: 400px;
-				margin: auto;
-				padding: 20px;
-				border: 1px solid #ccc;
-			}
-		</style>
+		<link rel="stylesheet" href="{% static 'style.css' %}" />
 	</head>
 	<body>
-		<div class="form-container">
+		<div class="info-box">
 			<h2>Edit Your Profile</h2>
 			<form method="post">
 				{% csrf_token %}

@@ -1,28 +1,95 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard - Motogenius</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
-        .profile-container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; }
-        .success { color: green; }
-    </style>
-</head>
-<body>
-    <div class="profile-container">
-        <h2>Welcome, {{ user_profile.name }}!</h2>
-        {% if messages %}
-            {% for message in messages %}
-                <p class="success">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
-        <p><strong>Age:</strong> {{ user_profile.age }}</p>
-        <p><strong>Vehicle 1:</strong> {{ user_profile.vehicles.0|default:"Not specified" }}</p>
-        <p><strong>Vehicle 2:</strong> {{ user_profile.vehicles.1|default:"Not specified" }}</p>
-        <p><strong>About:</strong> {{ user_profile.about|default:"Not specified" }}</p>
-        <p><a href="{% url 'edit_profile' %}"><button>Edit Profile</button></a></p>
-        <p><a href="{% url 'logout' %}"><button>Logout</button></a></p>
-    </div>
-</body>
+<html>
+	<head>
+		<title>User Dashboard</title>
+		<link rel="stylesheet" href="{% static 'style.css' %}" />
+	</head>
+	<body>
+		<header>
+			<h2>Welcome {{ user_profile.name }}</h2>
+			<a class="logout" href="{% url 'logout' %}">Logout</a>
+		</header>
+		<div class="buttons">
+			<a href="#info-section"><button>Your Info</button></a>
+			<a href="#vehicles-section"><button>Vehicles Info</button></a>
+			<a href="#customize-section"><button>Customize the Car</button></a>
+			<a href="#ai-section"><button>AI</button></a>
+			<a href="#feedback-section"><button>Feedback</button></a>
+			<a href="#spareparts-section"
+				><button>Find the Spare Parts</button></a
+			>
+			<a href="#contact-section"><button>Contact Us</button></a>
+		</div>
+		<div class="info-box" id="info-section">
+			<h3>Your Info</h3>
+			<p><strong>Name:</strong> {{ user_profile.name }}</p>
+			<p>
+				<strong>Email:</strong> {{ user_profile.user.email|default:"Not
+				specified" }}
+			</p>
+			<p><strong>Phone:</strong> Not specified</p>
+		</div>
+		<div class="info-box" id="vehicles-section">
+			<h3>Vehicles Info</h3>
+			<p>
+				<strong>Vehicle Name:</strong> {{
+				user_profile.vehicles.0|default:"Not specified" }}
+			</p>
+			<p><strong>Color:</strong> Not specified</p>
+			<p><strong>Fuel Type:</strong> Not specified</p>
+		</div>
+		<div class="info-box" id="customize-section">
+			<h3>Customize the Car</h3>
+			<p>{{ user_profile.about|default:"Not specified" }}</p>
+		</div>
+		<div class="info-box" id="ai-section">
+			<h3>AI</h3>
+			<p>Not specified</p>
+		</div>
+		<div class="feedback-box" id="feedback-section">
+			<h3>Feedback</h3>
+			<form method="post" action="{% url 'submit_feedback' %}">
+				{% csrf_token %}
+				<label for="email"><strong>Your Email:</strong></label
+				><br />
+				<input
+					type="email"
+					id="email"
+					name="email"
+					value="{{ user_profile.user.email|default:'' }}"
+					placeholder="Enter your email"
+					required /><br /><br />
+				<label for="message"><strong>Your Feedback:</strong></label
+				><br />
+				<textarea
+					id="message"
+					name="message"
+					rows="5"
+					placeholder="Write your feedback here..."
+					required></textarea
+				><br /><br />
+				<button type="submit">Submit</button>
+			</form>
+			{% if messages %} {% for message in messages %}
+			<p style="color: {{ message.tags|yesno:'green,red' }}">
+				{{ message }}
+			</p>
+			{% endfor %} {% endif %}
+		</div>
+		<div class="info-box" id="spareparts-section">
+			<h3>Find the Spare Parts</h3>
+			<p><strong>Spare Part:</strong> Not specified</p>
+			<p><strong>Availability:</strong> Not specified</p>
+			<p><strong>Price:</strong> Not specified</p>
+		</div>
+		<div class="info-box" id="contact-section">
+			<h3>Contact Us</h3>
+			<p>Email: Not specified</p>
+			<p>Phone: Not specified</p>
+		</div>
+		<div class="showcase">
+			<h3>Vehicle Showcase ....</h3>
+		</div>
+	</body>
 </html>
